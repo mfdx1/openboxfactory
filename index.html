@@ -23,13 +23,13 @@ header{display:flex;justify-content:space-between;align-items:center;padding:1.5
 .burger{display:grid;gap:4px;width:16px}.burger i{display:block;height:2px;background:var(--ink)}
 nav{display:flex;gap:clamp(1.5rem,5vw,4rem)}nav a:hover{color:var(--or)}
 
-.hero{display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:2rem;min-height:500px;padding:clamp(1.5rem,5vw,4rem) 0 1rem}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);align-items:center;gap:2rem;min-height:clamp(380px,52vh,520px);padding:clamp(1rem,3vw,2.5rem) 0 .5rem}
 .txt,.art{animation:fade .6s both}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}}
-.txt h1{font-weight:800;font-size:clamp(2.8rem,7vw,5.6rem);line-height:1;letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
-.sub{display:block;margin-top:2rem;color:var(--or);font-weight:800;font-size:.85rem;text-transform:uppercase}
-.desc{margin-top:2rem;font-weight:800;font-size:.85rem;text-transform:uppercase;max-width:14rem}
-.soc{display:flex;gap:1.5rem;margin-top:3rem}.soc a:hover{color:var(--or)}
+.txt h1{font-weight:800;font-size:clamp(2rem,4vw,3.7rem);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:normal}
+.sub{display:block;margin-top:1.6rem;color:var(--or);font-weight:800;font-size:.85rem;text-transform:uppercase}
+.desc{margin-top:1.6rem;font-weight:800;font-size:.85rem;text-transform:uppercase;max-width:14rem}
+.soc{display:flex;gap:1.5rem;margin-top:2rem}.soc a:hover{color:var(--or)}
 .art{display:grid;place-items:center}.art svg,.art img{width:100%;height:auto;max-height:480px;display:block}
 .art img{mix-blend-mode:multiply}
 
