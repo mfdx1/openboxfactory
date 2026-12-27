@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Openbox – Design &amp; Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf7;--ink:#111;--or:#ff4e00;--grey:#8d8b85;--f:"Montserrat","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:.95rem;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1.25rem,5vw,4rem)}
+.cap{font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.mark{display:block;height:56px;width:auto;aspect-ratio:56/80}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+.left{display:flex;align-items:center;gap:1.5rem}
+.burger{display:grid;gap:4px;width:16px}.burger i{display:block;height:2px;background:var(--ink)}
+nav{display:flex;gap:clamp(1.5rem,5vw,4rem)}nav a:hover{color:var(--or)}
+
+.hero{display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:2rem;min-height:500px;padding:clamp(1.5rem,5vw,4rem) 0 1rem}
+.txt,.art{animation:fade .6s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.txt h1{font-weight:800;font-size:clamp(2.8rem,7vw,5.6rem);line-height:1;letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.sub{display:block;margin-top:2rem;color:var(--or);font-weight:800;font-size:.85rem;text-transform:uppercase}
+.desc{margin-top:2rem;font-weight:800;font-size:.85rem;text-transform:uppercase;max-width:14rem}
+.soc{display:flex;gap:1.5rem;margin-top:3rem}.soc a:hover{color:var(--or)}
+.art{display:grid;place-items:center}.art svg,.art img{width:100%;height:auto;max-height:420px;display:block}
+
+.pager{display:flex;align-items:center;padding-top:1rem}
+.count{font-weight:500;font-size:1rem}
+.nums{display:flex;align-items:center;gap:1rem;margin-left:auto;margin-right:3rem}
+.nums button{font:inherit;font-weight:500;background:none;border:0;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:.9rem}
+.nums .ln{display:none;width:clamp(60px,12vw,140px);height:1px;background:var(--or)}
+.nums [aria-current="true"] .ln{display:block}
+.next{width:22px;height:22px;background:var(--ink);color:#fff;border:0;cursor:pointer;font-size:.8rem}.next:hover{background:var(--or)}
+
+.block{background:var(--or);color:#fff;margin:2.5rem auto 0;padding:clamp(2rem,5vw,4rem);width:min(100%,640px);min-height:380px;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.block .mark{color:#fff;height:64px}
+.block h2{font-weight:800;font-size:clamp(2rem,5vw,3.4rem);line-height:1;text-transform:uppercase;margin-bottom:1.2rem}
+.block p{max-width:30rem}.block p+p{margin-top:.8rem}
+
+section{padding:clamp(3.5rem,8vw,7rem) 0 0}
+h3.t{font-weight:800;font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;line-height:1;margin-bottom:2rem}
+.filters{display:flex;gap:1.5rem;margin-bottom:1.5rem}
+.filters button{font:inherit;font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;padding:.2rem 0;color:var(--ink)}
+.filters button[aria-pressed="true"]{border-color:var(--or);color:var(--or)}
+.row{display:grid;grid-template-columns:3rem 1fr 7rem 6rem;gap:1rem;align-items:baseline;padding:1.1rem 0;border-top:1px solid var(--ink)}
+.row:last-child{border-bottom:1px solid var(--ink)}
+.row b{font-weight:800;font-size:1.15rem;text-transform:uppercase}.row .ty{color:var(--grey)}
+.row a{color:var(--or);font-weight:800;text-align:right;text-transform:uppercase;font-size:.75rem}.row[hidden]{display:none}
+.big{font-weight:800;font-size:clamp(1.4rem,4.5vw,3.4rem);text-transform:uppercase;word-break:break-word}.big:hover{color:var(--or)}
+.links{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}.links a:hover{color:var(--or)}
+footer{padding:4rem 0 3rem;color:var(--grey)}
+
+@media(max-width:820px){.hero{grid-template-columns:1fr}.art{order:-1}nav{display:none}.nums{margin-right:1rem;gap:.7rem}
+.row{grid-template-columns:2rem 1fr 5rem}.row .ty{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ob" viewBox="29 16 56 80">
+<g>
+<g id="ob-g0-0">
+<path d="M 5.796875 -9.078125 C 5.816406 -9.003906 5.832031 -8.90625 5.84375 -8.78125 C 5.863281 -8.65625 5.875 -8.550781 5.875 -8.46875 L 5.875 -2.25 C 5.875 -1.800781 5.769531 -1.394531 5.5625 -1.03125 C 5.351562 -0.664062 5.050781 -0.375 4.65625 -0.15625 C 4.269531 0.0625 3.800781 0.171875 3.25 0.171875 L 2.5 0.171875 C 1.945312 0.171875 1.472656 0.0625 1.078125 -0.15625 C 0.691406 -0.375 0.394531 -0.664062 0.1875 -1.03125 C -0.0195312 -1.394531 -0.125 -1.800781 -0.125 -2.25 L -0.125 -8.4375 C -0.125 -8.875 -0.0195312 -9.273438 0.1875 -9.640625 C 0.394531 -10.015625 0.691406 -10.3125 1.078125 -10.53125 C 1.472656 -10.75 1.945312 -10.859375 2.5 -10.859375 L 3.25 -10.859375 C 3.9375 -10.859375 4.5 -10.691406 4.9375 -10.359375 C 5.375 -10.023438 5.660156 -9.597656 5.796875 -9.078125 Z M 3.6875 -7.25 C 3.6875 -7.71875 3.671875 -8.082031 3.640625 -8.34375 C 3.617188 -8.601562 3.550781 -8.78125 3.4375 -8.875 C 3.320312 -8.976562 3.132812 -9.03125 2.875 -9.03125 C 2.613281 -9.03125 2.425781 -8.976562 2.3125 -8.875 C 2.195312 -8.78125 2.125 -8.601562 2.09375 -8.34375 C 2.070312 -8.082031 2.0625 -7.71875 2.0625 -7.25 L 2.0625 -3.421875 C 2.0625 -2.960938 2.070312 -2.601562 2.09375 -2.34375 C 2.125 -2.082031 2.191406 -1.898438 2.296875 -1.796875 C 2.410156 -1.691406 2.601562 -1.640625 2.875 -1.640625 C 3.144531 -1.640625 3.332031 -1.691406 3.4375 -1.796875 C 3.550781 -1.898438 3.617188 -2.082031 3.640625 -2.34375 C 3.671875 -2.601562 3.6875 -2.960938 3.6875 -3.421875 Z M 3.6875 -7.25 "/>
+</g>
+<g id="ob-g0-1">
+<path d="M 3.203125 -10.6875 C 3.753906 -10.6875 4.222656 -10.578125 4.609375 -10.359375 C 5.003906 -10.140625 5.304688 -9.84375 5.515625 -9.46875 C 5.722656 -9.101562 5.828125 -8.695312 5.828125 -8.25 L 5.828125 -5.078125 C 5.316406 -4.609375 4.726562 -4.117188 4.0625 -3.609375 C 3.394531 -3.109375 2.78125 -2.660156 2.21875 -2.265625 L 2.21875 0 L 0.015625 0 L 0.015625 -10.6875 Z M 3.8125 -5.9375 L 3.8125 -7.078125 C 3.8125 -7.515625 3.800781 -7.851562 3.78125 -8.09375 C 3.757812 -8.34375 3.695312 -8.519531 3.59375 -8.625 C 3.5 -8.738281 3.34375 -8.8125 3.125 -8.84375 C 2.945312 -8.863281 2.707031 -8.875 2.40625 -8.875 L 2.21875 -8.875 L 2.21875 -4.671875 C 2.75 -5.003906 3.28125 -5.425781 3.8125 -5.9375 Z M 3.8125 -5.9375 "/>
+</g>
+<g id="ob-g0-2">
+<path d="M 5.5625 -8.828125 L 2.21875 -9.03125 L 2.21875 -5.03125 L 5.5625 -5.03125 L 5.5625 -3.171875 L 2.21875 -3.375 L 2.21875 -1.65625 L 5.5625 -1.859375 L 5.5625 0 L 0.03125 0 L 0.03125 -3.171875 L -0.78125 -5.03125 L 0.03125 -5.03125 L 0.03125 -10.6875 L 5.5625 -10.6875 Z M 5.5625 -8.828125 "/>
+</g>
+<g id="ob-g0-3">
+<path d="M 3.734375 -10.6875 L 5.921875 -10.6875 L 5.921875 0 L 3.734375 0 L 3.734375 -5.390625 L 2.15625 -7.484375 L 2.15625 0 L 0 0 L 0 -10.703125 L 2.109375 -10.6875 L 2.171875 -10.625 L 3.734375 -8.546875 Z M 3.734375 -10.6875 "/>
+</g>
+<g id="ob-g0-4">
+<path d="M 3.625 -10.6875 C 4.175781 -10.6875 4.644531 -10.578125 5.03125 -10.359375 C 5.425781 -10.140625 5.726562 -9.84375 5.9375 -9.46875 C 6.144531 -9.101562 6.25 -8.695312 6.25 -8.25 L 6.25 -6.609375 C 5.976562 -6.347656 5.679688 -6.085938 5.359375 -5.828125 C 5.679688 -5.546875 5.976562 -5.28125 6.25 -5.03125 L 6.25 -2.4375 C 6.25 -1.988281 6.144531 -1.578125 5.9375 -1.203125 C 5.726562 -0.835938 5.425781 -0.546875 5.03125 -0.328125 C 4.644531 -0.109375 4.175781 0 3.625 0 L 0.015625 0 L 0.015625 -10.6875 Z M 2.203125 -8.875 L 2.203125 -5.921875 C 2.816406 -6.335938 3.488281 -6.851562 4.21875 -7.46875 L 4.21875 -7.90625 C 4.207031 -8.375 4.085938 -8.660156 3.859375 -8.765625 C 3.671875 -8.847656 3.320312 -8.890625 2.8125 -8.890625 C 2.71875 -8.890625 2.613281 -8.882812 2.5 -8.875 Z M 4.21875 -4.1875 C 4.0625 -4.320312 3.898438 -4.453125 3.734375 -4.578125 C 3.148438 -4.148438 2.640625 -3.789062 2.203125 -3.5 L 2.203125 -1.796875 L 2.75 -1.796875 C 3.0625 -1.796875 3.320312 -1.804688 3.53125 -1.828125 C 3.738281 -1.847656 3.894531 -1.910156 4 -2.015625 C 4.113281 -2.128906 4.175781 -2.304688 4.1875 -2.546875 C 4.207031 -2.796875 4.21875 -3.144531 4.21875 -3.59375 Z M 4.21875 -4.1875 "/>
+</g>
+<g id="ob-g0-5">
+<path d="M 4.0625 -10.6875 L 6.25 -10.6875 L 6.25 -4.84375 L 5.015625 -3.9375 L 5 -3.9375 L 5.015625 -3.921875 L 6.25 -3.015625 L 6.25 0 L 4.0625 0 L 4.0625 -1.9375 L 3.140625 -2.59375 L 2.21875 -1.9375 L 2.21875 0 L 0.015625 0 L 0.015625 -3.015625 L 1.265625 -3.921875 L 1.28125 -3.9375 L 1.265625 -3.9375 L 0.015625 -4.84375 L 0.015625 -10.6875 L 2.21875 -10.6875 L 2.21875 -5.9375 L 3.140625 -5.28125 L 4.0625 -5.9375 Z M 4.0625 -10.6875 "/>
+</g>
+<g id="ob-g1-0">
+<path d="M 0.90625 0 L 0.90625 -1.78125 L 1.53125 -1.78125 L 1.53125 -1.921875 L 0.09375 -1.921875 L 0.09375 -1.78125 L 0.734375 -1.78125 L 0.734375 0 Z M 0.90625 0 "/>
+</g>
+<g id="ob-g1-1">
+<path d="M 2.046875 0 L 2.046875 -1.921875 L 1.796875 -1.921875 L 1.140625 -0.328125 L 0.484375 -1.921875 L 0.234375 -1.921875 L 0.234375 0 L 0.40625 0 L 0.40625 -1.71875 L 1.109375 0 L 1.171875 0 L 1.875 -1.71875 L 1.875 0 Z M 2.046875 0 "/>
+</g>
+</g>
+
+
+<path fill="none" stroke-width="0.25" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-miterlimit="10" d="M 80.085938 15.671875 L 78.867188 15.671875 L 78.867188 17 L 80.085938 17 Z M 80.085938 15.671875 " transform="matrix(1, 0, 0, -1, 0, 110)"/>
+<path fill-rule="evenodd" fill="currentColor" d="M 43.015625 68.601562 L 31.03125 68.601562 L 31.03125 56.199219 L 43.015625 56.199219 Z M 43.015625 68.601562 "/>
+<path fill-rule="evenodd" fill="currentColor" d="M 43.015625 56.199219 L 31.03125 56.199219 L 31.03125 43.800781 L 43.015625 43.800781 Z M 43.015625 56.199219 "/>
+<path fill-rule="evenodd" fill="currentColor" d="M 66.984375 81 L 55 81 L 55 68.601562 L 66.984375 68.601562 Z M 66.984375 81 "/>
+<path fill-rule="evenodd" fill="currentColor" d="M 55 81 L 43.015625 81 L 43.015625 68.601562 L 55 68.601562 Z M 55 81 "/>
+<path fill-rule="evenodd" fill="currentColor" d="M 43.015625 31.398438 L 31.03125 31.398438 L 31.03125 19 L 43.015625 19 Z M 43.015625 31.398438 "/>
+<path fill-rule="evenodd" fill="currentColor" d="M 78.96875 31.398438 L 66.984375 31.398438 L 66.984375 19 L 78.96875 19 Z M 78.96875 31.398438 "/>
+<path fill-rule="evenodd" fill="currentColor" d="M 55 43.800781 L 43.015625 43.800781 L 43.015625 31.398438 L 55 31.398438 Z M 55 43.800781 "/>
+<path fill-rule="evenodd" fill="currentColor" d="M 66.984375 43.800781 L 55 43.800781 L 55 31.398438 L 66.984375 31.398438 Z M 66.984375 43.800781 "/>
+<path fill-rule="evenodd" fill="currentColor" d="M 78.96875 68.601562 L 66.984375 68.601562 L 66.984375 56.199219 L 78.96875 56.199219 Z M 78.96875 68.601562 "/>
+<path fill-rule="evenodd" fill="currentColor" d="M 78.96875 56.199219 L 66.984375 56.199219 L 66.984375 43.800781 L 78.96875 43.800781 Z M 78.96875 56.199219 "/>
+<g fill="currentColor">
+<use xlink:href="#ob-g0-0" x="30.6855" y="94.3691"/>
+<use xlink:href="#ob-g0-1" x="37.588625" y="94.3691"/>
+<use xlink:href="#ob-g0-2" x="44.308481" y="94.3691"/>
+<use xlink:href="#ob-g0-3" x="50.814523" y="94.3691"/>
+</g>
+<g fill="currentColor">
+<use xlink:href="#ob-g0-4" x="57.818446" y="94.3691"/>
+<use xlink:href="#ob-g0-0" x="65.16447" y="94.3691"/>
+<use xlink:href="#ob-g0-5" x="72.067595" y="94.3691"/>
+</g>
+<g fill="currentColor">
+<use xlink:href="#ob-g1-0" x="79.5576" y="20.459"/>
+<use xlink:href="#ob-g1-1" x="81.191057" y="20.459"/>
+</g>
+
+</symbol></svg>
+<div class="wrap">
+<header>
+ <div class="left"><a href="#top" aria-label="Openbox home"><svg class="mark" role="img" aria-label="Openbox"><use href="#ob"/></svg></a><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+ <nav class="cap" aria-label="Main"><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+ <div class="hero" id="hero" aria-live="polite"></div>
+ <div class="pager"><span class="count">001</span><div class="nums" id="nums"></div><button class="next" id="next" aria-label="Next project">&#10095;</button></div>
+
+ <div class="block" id="about">
+  <svg class="mark" aria-hidden="true"><use href="#ob"/></svg>
+  <div><h2>About</h2>
+  <p>Openbox designs and prototypes: from sketches and wireframes to clickable flows and physical models you can hold.</p>
+  <p>Add a line about your process, such as a five-day prototype sprint, and the clients you want.</p></div>
+ </div>
+
+ <section id="work">
+  <h3 class="t">All work</h3>
+  <div class="filters" role="group" aria-label="Filter work">
+   <button type="button" data-f="all" aria-pressed="true">All</button>
+   <button type="button" data-f="design" aria-pressed="false">Design</button>
+   <button type="button" data-f="product" aria-pressed="false">Products</button>
+  </div>
+  <div id="list"></div>
+ </section>
+
+ <section id="contact">
+  <h3 class="t">Contact</h3>
+  <a class="big" href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>
+  <div class="links cap"><a href="#">Instagram</a><a href="#">Behance</a><a href="#">LinkedIn</a><a href="#">WhatsApp</a></div>
+ </section>
+</main>
+<footer class="cap">© <span id="yr"></span> Openbox™</footer>
+</div>
+
+<script>
+/* ===== EDIT YOUR WORK HERE =====
+   type: "design" or "product" | name: two lines for the big title
+   img: path like "images/work1.png" (transparent PNG is best). "" shows the drawn block placeholder. */
+const EMAIL="hello@yourdomain.com";
+const items=[
+ {type:"design", name:["Open Box","Factory"], sub:"Brand identity",             desc:["Brand and","workspace","2026"], img:"", p:[".o..o.","######","#.##.#","######",".#..#."]},
+ {type:"design", name:["Wire to","Prototype"], sub:"Clickable prototype",       desc:["Wireframes to","live user flows"], img:"", p:["#....#","#.oo.#","#.oo.#","#....#","######"]},
+ {type:"product",name:["Proto","Kit 01"],     sub:"Prototyping kit · ₹2,400",  desc:["Stencils, cards","and sticky grid"], img:"", p:["#.#.#.",".o.o.o","#.#.#.",".o.o.o","#.#.#."]},
+ {type:"design", name:["Nila","Bank"],        sub:"Mobile app",                desc:["Interface","and prototype"], img:"", p:["..##..",".#oo#.","#o..o#",".#oo#.","..##.."]},
+ {type:"product",name:["3D Print","Models"],  sub:"Physical mockups · from ₹900", desc:["Printed form","and fit models"], img:"", p:["..###.",".#ooo#","#oooo#","#ooo#.",".###.."]},
+ {type:"product",name:["Desk","Tray 03"],     sub:"Teak organiser · ₹1,200",   desc:["Handmade","small batch"], img:"", p:["#####.","#o..#.","#.g.#.","#...#.","#####."]},
+ {type:"product",name:["Monsoon","Tote"],     sub:"Screen print · ₹650",       desc:["Limited","run"], img:"", p:["#.#.#.","o.o.o.","#.#.#.","o.o.o.","#.#.#."]},
+ {type:"design", name:["Hill &","Leaf"],      sub:"Packaging system",          desc:["Tea estate","packaging"], img:"", p:["g####g","#oooo#","#o..o#","#oooo#","g####g"]}
+];
+const C={"#":"#111",o:"#ff4e00",g:"#c9c6bd"};
+function art(i){let s="";i.p.forEach((r,y)=>[...r].forEach((c,x)=>{if(C[c])s+=`<rect x="${20+x*62}" y="${y*62+10}" width="60" height="60" fill="${C[c]}"/>`}));
+ return `<svg viewBox="0 0 410 330" role="img" aria-label="${i.name.join(' ')}">${s}</svg>`}
+const hero=document.getElementById("hero"),nums=document.getElementById("nums"),pad=n=>String(n).padStart(2,"0");
+let cur=0;
+function show(n){cur=(n+items.length)%items.length;const i=items[cur];
+ hero.innerHTML=`<div class="txt"><h1>${i.name.join("<br>")}</h1><span class="sub">${i.sub}</span><p class="desc">${i.desc.join("<br>")}</p><div class="soc cap"><a href="#">Ig</a><a href="#">Be</a><a href="#">In</a></div></div><div class="art">${i.img?`<img src="${i.img}" alt="${i.name.join(' ')}">`:art(i)}</div>`;
+ nums.innerHTML=items.map((_,k)=>`<button type="button" data-k="${k}" aria-label="Project ${k+1}" ${k===cur?'aria-current="true"':''}>${pad(k+1)}<span class="ln"></span></button>`).join("")}
+nums.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.k)});
+document.getElementById("next").addEventListener("click",()=>show(cur+1));
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+show(0);
+const list=document.getElementById("list");
+list.innerHTML=items.map((i,k)=>`<div class="row" data-type="${i.type}"><span>${pad(k+1)}</span><b>${i.name.join(" ")}</b><span class="ty cap">${i.type}</span>${i.type==="product"?`<a href="mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry: "+i.name.join(" "))}">Enquire</a>`:"<span></span>"}</div>`).join("");
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ list.querySelectorAll(".row").forEach(r=>r.hidden=b.dataset.f!=="all"&&r.dataset.type!==b.dataset.f)}));
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
